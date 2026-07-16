@@ -3,11 +3,11 @@ import bcrypt from "bcryptjs";
 import { db } from "@workspace/db";
 import { usersTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
-import { requireCustomer } from "../middlewares/auth.js";
+import { requireAuth } from "../middlewares/auth.js";
 
 const router: Router = Router();
 
-router.get("/profile", requireCustomer, async (req, res): Promise<void> => {
+router.get("/profile", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const [user] = await db.select().from(usersTable).where(eq(usersTable.id, userId));
   if (!user) {
@@ -24,7 +24,7 @@ router.get("/profile", requireCustomer, async (req, res): Promise<void> => {
   });
 });
 
-router.put("/profile", requireCustomer, async (req, res): Promise<void> => {
+router.put("/profile", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const { name, phone } = req.body as { name?: string; phone?: string };
   const updates: Partial<{ name: string; phone: string | null }> = {};
@@ -45,7 +45,7 @@ router.put("/profile", requireCustomer, async (req, res): Promise<void> => {
   });
 });
 
-router.put("/profile/password", requireCustomer, async (req, res): Promise<void> => {
+router.put("/profile/password", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const { currentPassword, newPassword } = req.body as { currentPassword?: string; newPassword?: string };
   if (!currentPassword || !newPassword) {

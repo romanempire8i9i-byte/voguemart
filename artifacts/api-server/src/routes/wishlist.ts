@@ -9,11 +9,11 @@ import {
   categoriesTable,
 } from "@workspace/db";
 import { eq, and } from "drizzle-orm";
-import { requireCustomer } from "../middlewares/auth.js";
+import { requireAuth } from "../middlewares/auth.js";
 
 const router: Router = Router();
 
-router.get("/wishlist", requireCustomer, async (req, res): Promise<void> => {
+router.get("/wishlist", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const items = await db.select().from(wishlistTable).where(eq(wishlistTable.userId, userId));
   const enriched = await Promise.all(
@@ -49,7 +49,7 @@ router.get("/wishlist", requireCustomer, async (req, res): Promise<void> => {
   res.json(enriched.filter(Boolean));
 });
 
-router.post("/wishlist", requireCustomer, async (req, res): Promise<void> => {
+router.post("/wishlist", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const { productId } = req.body as { productId?: number };
   if (!productId) {
@@ -91,7 +91,7 @@ router.post("/wishlist", requireCustomer, async (req, res): Promise<void> => {
   });
 });
 
-router.delete("/wishlist/:productId", requireCustomer, async (req, res): Promise<void> => {
+router.delete("/wishlist/:productId", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const raw = Array.isArray(req.params.productId) ? req.params.productId[0] : req.params.productId;
   const productId = parseInt(raw, 10);

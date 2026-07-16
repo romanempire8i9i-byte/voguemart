@@ -12,7 +12,7 @@ import {
   usersTable,
 } from "@workspace/db";
 import { eq, and } from "drizzle-orm";
-import { requireCustomer } from "../middlewares/auth.js";
+import { requireAuth } from "../middlewares/auth.js";
 import { userCoupons } from "./cart.js";
 
 const router: Router = Router();
@@ -81,14 +81,14 @@ async function enrichOrder(order: typeof ordersTable.$inferSelect, withUser = fa
   };
 }
 
-router.get("/orders", requireCustomer, async (req, res): Promise<void> => {
+router.get("/orders", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const orders = await db.select().from(ordersTable).where(eq(ordersTable.userId, userId));
   const enriched = await Promise.all(orders.map((o) => enrichOrder(o)));
   res.json(enriched);
 });
 
-router.get("/orders/:id", requireCustomer, async (req, res): Promise<void> => {
+router.get("/orders/:id", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const raw = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
   const id = parseInt(raw, 10);
@@ -103,7 +103,7 @@ router.get("/orders/:id", requireCustomer, async (req, res): Promise<void> => {
   res.json(await enrichOrder(order));
 });
 
-router.post("/orders", requireCustomer, async (req, res): Promise<void> => {
+router.post("/orders", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const { paymentMethod, shippingAddress, couponCode } = req.body as {
     paymentMethod?: string;

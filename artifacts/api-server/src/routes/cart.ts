@@ -9,7 +9,7 @@ import {
   couponsTable,
 } from "@workspace/db";
 import { eq, and } from "drizzle-orm";
-import { requireCustomer } from "../middlewares/auth.js";
+import { requireAuth } from "../middlewares/auth.js";
 
 const router: Router = Router();
 
@@ -106,12 +106,12 @@ async function buildCartResponse(userId: number) {
   };
 }
 
-router.get("/cart", requireCustomer, async (req, res): Promise<void> => {
+router.get("/cart", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   res.json(await buildCartResponse(userId));
 });
 
-router.post("/cart", requireCustomer, async (req, res): Promise<void> => {
+router.post("/cart", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const { variantId, quantity = 1 } = req.body as { variantId?: number; quantity?: number };
   if (!variantId) {
@@ -133,7 +133,7 @@ router.post("/cart", requireCustomer, async (req, res): Promise<void> => {
   res.status(201).json(await buildCartResponse(userId));
 });
 
-router.put("/cart/:itemId", requireCustomer, async (req, res): Promise<void> => {
+router.put("/cart/:itemId", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const raw = Array.isArray(req.params.itemId) ? req.params.itemId[0] : req.params.itemId;
   const itemId = parseInt(raw, 10);
@@ -149,7 +149,7 @@ router.put("/cart/:itemId", requireCustomer, async (req, res): Promise<void> => 
   res.json(await buildCartResponse(userId));
 });
 
-router.delete("/cart/:itemId", requireCustomer, async (req, res): Promise<void> => {
+router.delete("/cart/:itemId", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const raw = Array.isArray(req.params.itemId) ? req.params.itemId[0] : req.params.itemId;
   const itemId = parseInt(raw, 10);
@@ -157,7 +157,7 @@ router.delete("/cart/:itemId", requireCustomer, async (req, res): Promise<void> 
   res.json(await buildCartResponse(userId));
 });
 
-router.post("/cart/coupon", requireCustomer, async (req, res): Promise<void> => {
+router.post("/cart/coupon", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   const { code } = req.body as { code?: string };
   if (!code) {
@@ -180,7 +180,7 @@ router.post("/cart/coupon", requireCustomer, async (req, res): Promise<void> => 
   res.json(await buildCartResponse(userId));
 });
 
-router.delete("/cart/coupon", requireCustomer, async (req, res): Promise<void> => {
+router.delete("/cart/coupon", requireAuth, async (req, res): Promise<void> => {
   const userId = req.user!.id;
   userCoupons.delete(userId);
   res.json(await buildCartResponse(userId));

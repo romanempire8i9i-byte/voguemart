@@ -39,8 +39,13 @@ export default function ProductDetail() {
   const createReview = useCreateReview();
 
   const handleAddToCart = () => {
+    if (!isAuthenticated) {
+      toast.error('Please sign in to add items to your cart');
+      setLocation('/login');
+      return;
+    }
     if (!selectedVariant) {
-      toast.error('Please select size and color');
+      toast.error('Please select a size and color');
       return;
     }
 
@@ -48,10 +53,10 @@ export default function ProductDetail() {
       { data: { variantId: selectedVariant, quantity } },
       {
         onSuccess: () => {
-          toast.success('Added to cart');
+          toast.success('Added to cart!');
         },
         onError: () => {
-          toast.error('Failed to add to cart');
+          toast.error('Failed to add to cart. Please try again.');
         },
       }
     );

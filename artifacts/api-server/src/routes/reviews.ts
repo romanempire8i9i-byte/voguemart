@@ -2,7 +2,7 @@ import { Router } from "express";
 import { db } from "@workspace/db";
 import { reviewsTable, usersTable } from "@workspace/db";
 import { eq, and } from "drizzle-orm";
-import { requireCustomer } from "../middlewares/auth.js";
+import { requireAuth } from "../middlewares/auth.js";
 
 const router: Router = Router();
 
@@ -36,7 +36,7 @@ router.get("/products/:id/reviews", async (req, res): Promise<void> => {
   res.json(enriched);
 });
 
-router.post("/products/:id/reviews", requireCustomer, async (req, res): Promise<void> => {
+router.post("/products/:id/reviews", requireAuth, async (req, res): Promise<void> => {
   const raw = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
   const productId = parseInt(raw, 10);
   const { rating, review } = req.body as { rating?: number; review?: string };

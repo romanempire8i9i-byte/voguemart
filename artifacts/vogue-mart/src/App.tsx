@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster as SonnerToaster } from 'sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { setAuthTokenGetter } from '@workspace/api-client-react';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/hooks/use-theme';
@@ -27,6 +27,12 @@ import Contact from '@/pages/Contact';
 import Dashboard from '@/pages/admin/Dashboard';
 import AdminProducts from '@/pages/admin/AdminProducts';
 import AddProduct from '@/pages/admin/AddProduct';
+import AdminCategories from '@/pages/admin/AdminCategories';
+import AdminOrders from '@/pages/admin/AdminOrders';
+import AdminCustomers from '@/pages/admin/AdminCustomers';
+import AdminReviews from '@/pages/admin/AdminReviews';
+import AdminCoupons from '@/pages/admin/AdminCoupons';
+import AdminMessages from '@/pages/admin/AdminMessages';
 
 import NotFound from '@/pages/not-found';
 
@@ -43,7 +49,8 @@ const queryClient = new QueryClient({
 setAuthTokenGetter(() => localStorage.getItem('vogue_token'));
 
 function AppContent() {
-  const isAdminRoute = window.location.pathname.startsWith('/admin');
+  const [location] = useLocation();
+  const isAdminRoute = location.startsWith('/admin');
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -66,14 +73,14 @@ function AppContent() {
 
           {/* Admin Routes */}
           <Route path="/admin" component={Dashboard} />
-          <Route path="/admin/products" component={AdminProducts} />
           <Route path="/admin/products/new" component={AddProduct} />
-          <Route path="/admin/categories" component={NotFound} />
-          <Route path="/admin/orders" component={NotFound} />
-          <Route path="/admin/customers" component={NotFound} />
-          <Route path="/admin/reviews" component={NotFound} />
-          <Route path="/admin/coupons" component={NotFound} />
-          <Route path="/admin/messages" component={NotFound} />
+          <Route path="/admin/products" component={AdminProducts} />
+          <Route path="/admin/categories" component={AdminCategories} />
+          <Route path="/admin/orders" component={AdminOrders} />
+          <Route path="/admin/customers" component={AdminCustomers} />
+          <Route path="/admin/reviews" component={AdminReviews} />
+          <Route path="/admin/coupons" component={AdminCoupons} />
+          <Route path="/admin/messages" component={AdminMessages} />
 
           {/* 404 */}
           <Route component={NotFound} />
