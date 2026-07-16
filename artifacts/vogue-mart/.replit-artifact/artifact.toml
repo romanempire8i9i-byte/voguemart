@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "VogueMart"
+version = "1.0.0"
+id = "artifacts/vogue-mart"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24874
+
+[services.development]
+run = "pnpm --filter @workspace/vogue-mart run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vogue-mart", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/vogue-mart/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24874"
+BASE_PATH = "/"

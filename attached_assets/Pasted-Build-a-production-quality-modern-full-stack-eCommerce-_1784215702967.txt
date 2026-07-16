@@ -1,0 +1,819 @@
+Build a production-quality, modern full-stack eCommerce website called "VogueMart".
+
+IMPORTANT REQUIREMENTS
+
+Tech Stack
+
+Frontend:
+- React.js (Vite)
+- React Router DOM
+- Axios
+- Context API
+- Tailwind CSS
+- Framer Motion animations
+- Responsive Design
+
+Backend:
+- Node.js
+- Express.js
+
+Database:
+- MySQL ONLY
+- DO NOT USE MongoDB
+
+Authentication:
+- JWT Authentication
+- bcrypt password hashing
+- Role-based authentication
+- Customer and Admin roles
+
+Project Structure
+
+Frontend
+
+/src
+/components
+/pages
+/layouts
+/context
+/hooks
+/services
+/assets
+/utils
+
+Backend
+
+/routes
+/controllers
+/middleware
+/models
+/config
+/uploads
+/utils
+
+=================================================
+
+BRAND
+
+Website Name:
+VogueMart
+
+Tagline:
+
+"Discover Your Style."
+
+Theme:
+
+Premium Fashion Store
+
+Color Palette
+
+Primary:
+White
+
+Secondary:
+Black
+
+Accent:
+Gold (#D4AF37)
+
+Buttons:
+Modern rounded buttons
+
+Cards:
+Soft shadows
+Rounded corners
+
+Animations:
+Professional hover effects
+Smooth transitions
+Page animations
+
+Mobile responsive
+
+=================================================
+
+PUBLIC WEBSITE
+
+Navigation
+
+Home
+
+Men
+
+Women
+
+Accessories
+
+New Arrivals
+
+Sale
+
+Contact
+
+Search
+
+Wishlist
+
+Cart
+
+Profile
+
+=================================================
+
+HOME PAGE
+
+Large Hero Banner
+
+Modern clothing images
+
+Headline
+
+"Elevate Your Fashion"
+
+Subheading
+
+Premium clothing at affordable prices.
+
+Buttons
+
+Shop Now
+
+Explore Collection
+
+Featured Categories
+
+Men
+
+Women
+
+Shoes
+
+Jackets
+
+Accessories
+
+New Arrivals
+
+Trending Products
+
+Flash Sale
+
+Best Sellers
+
+Testimonials
+
+Newsletter Subscription
+
+Instagram Gallery
+
+Footer
+
+=================================================
+
+PRODUCT CATEGORIES
+
+Products include:
+
+T-Shirts
+
+Hoodies
+
+Shoes
+
+Jeans
+
+Jackets
+
+Caps
+
+=================================================
+
+PRODUCT DETAILS
+
+Each product should have:
+
+Product Name
+
+Brand
+
+Category
+
+Price
+
+Discount Price
+
+Description
+
+Material
+
+Available Sizes
+
+Available Colors
+
+Stock
+
+Rating
+
+Reviews
+
+Multiple Product Images
+
+Related Products
+
+Specifications
+
+=================================================
+
+PRODUCT VARIANTS
+
+Every clothing product must support:
+
+Size
+
+XS
+
+S
+
+M
+
+L
+
+XL
+
+XXL
+
+Color
+
+Black
+
+White
+
+Blue
+
+Gray
+
+Green
+
+Red
+
+Brown
+
+Quantity
+
+Stock for each size and color separately.
+
+=================================================
+
+PRODUCT IMAGES
+
+Each product should support multiple images.
+
+Gallery
+
+Image Zoom
+
+Thumbnail Preview
+
+Hover Effect
+
+=================================================
+
+SEARCH
+
+Live Search
+
+Search by:
+
+Product Name
+
+Category
+
+Brand
+
+=================================================
+
+FILTERS
+
+Category
+
+Price
+
+Color
+
+Size
+
+Brand
+
+Newest
+
+Popularity
+
+Discount
+
+Rating
+
+Availability
+
+=================================================
+
+SORTING
+
+Newest
+
+Price Low to High
+
+Price High to Low
+
+Best Selling
+
+Highest Rated
+
+=================================================
+
+CUSTOMER FEATURES
+
+Register
+
+Login
+
+Forgot Password
+
+Profile
+
+Edit Profile
+
+Change Password
+
+Wishlist
+
+Shopping Cart
+
+Checkout
+
+Order History
+
+Track Orders
+
+Reviews
+
+Ratings
+
+=================================================
+
+SHOPPING CART
+
+Add to Cart
+
+Update Quantity
+
+Remove Product
+
+Subtotal
+
+Shipping Cost
+
+Discount
+
+Tax
+
+Grand Total
+
+=================================================
+
+CHECKOUT
+
+Shipping Address
+
+Billing Address
+
+Payment Method
+
+Cash on Delivery
+
+Order Summary
+
+Place Order
+
+=================================================
+
+ORDER STATUS
+
+Pending
+
+Confirmed
+
+Packed
+
+Shipped
+
+Delivered
+
+Cancelled
+
+=================================================
+
+CONTACT PAGE
+
+Modern Contact Form
+
+Fields
+
+Name
+
+Email
+
+Subject
+
+Message
+
+Store every message in MySQL.
+
+=================================================
+
+ABOUT PAGE
+
+Company Story
+
+Mission
+
+Vision
+
+Our Team
+
+=================================================
+
+ADMIN PANEL
+
+Professional Admin Dashboard
+
+Protected by JWT
+
+Admin Login Required
+
+Sidebar
+
+Dashboard
+
+Products
+
+Categories
+
+Orders
+
+Customers
+
+Reviews
+
+Coupons
+
+Messages
+
+Analytics
+
+Settings
+
+Logout
+
+=================================================
+
+ADMIN DASHBOARD
+
+Dashboard Cards
+
+Total Revenue
+
+Today's Sales
+
+Orders
+
+Customers
+
+Products
+
+Low Stock
+
+Pending Orders
+
+Charts
+
+Monthly Sales
+
+Revenue
+
+Orders
+
+Popular Categories
+
+Top Selling Products
+
+=================================================
+
+PRODUCT MANAGEMENT
+
+Admin can
+
+Add Product
+
+Edit Product
+
+Delete Product
+
+Upload Multiple Images
+
+Add Colors
+
+Add Sizes
+
+Manage Stock
+
+Apply Discount
+
+=================================================
+
+CATEGORY MANAGEMENT
+
+Create Category
+
+Edit Category
+
+Delete Category
+
+Upload Category Image
+
+=================================================
+
+ORDER MANAGEMENT
+
+View Orders
+
+Search Orders
+
+Filter Orders
+
+Update Status
+
+Print Invoice
+
+Delete Order
+
+=================================================
+
+CUSTOMER MANAGEMENT
+
+View Customers
+
+View Order History
+
+Deactivate Customer
+
+Delete Customer
+
+=================================================
+
+MESSAGE MANAGEMENT
+
+Read Messages
+
+Delete Messages
+
+Reply Status
+
+=================================================
+
+REVIEW MANAGEMENT
+
+Approve Reviews
+
+Delete Reviews
+
+=================================================
+
+DATABASE DESIGN
+
+Tables
+
+admins
+
+id
+username
+email
+password
+
+users
+
+id
+name
+email
+password
+phone
+created_at
+
+categories
+
+id
+name
+image
+
+products
+
+id
+category_id
+name
+description
+brand
+price
+discount_price
+material
+
+product_images
+
+id
+product_id
+image
+
+product_variants
+
+id
+product_id
+size
+color
+stock
+
+cart
+
+id
+user_id
+variant_id
+quantity
+
+wishlist
+
+id
+user_id
+product_id
+
+orders
+
+id
+user_id
+status
+payment_method
+shipping_address
+total_price
+created_at
+
+order_items
+
+id
+order_id
+variant_id
+quantity
+price
+
+reviews
+
+id
+product_id
+user_id
+rating
+review
+
+messages
+
+id
+name
+email
+subject
+message
+
+=================================================
+
+REST API
+
+Use Express REST APIs
+
+GET
+
+POST
+
+PUT
+
+DELETE
+
+Use MVC architecture
+
+Controllers
+
+Routes
+
+Middleware
+
+Proper validation
+
+Proper error handling
+
+=================================================
+
+SECURITY
+
+JWT
+
+bcrypt
+
+Protected Routes
+
+Input Validation
+
+SQL Injection Protection
+
+Environment Variables
+
+=================================================
+
+UI REQUIREMENTS
+
+Premium Fashion Design
+
+Apple-level clean interface
+
+Modern Typography
+
+Large Images
+
+Rounded Cards
+
+Hover Animations
+
+Loading Skeletons
+
+Toast Notifications
+
+Responsive Design
+
+Sticky Navbar
+
+Dark Mode Toggle
+
+Smooth Page Transitions
+
+Professional Footer
+
+=================================================
+
+EXTRA FEATURES
+
+Product Wishlist
+
+Coupon System
+
+Recently Viewed Products
+
+Related Products
+
+Search Suggestions
+
+Inventory Alerts
+
+Product Recommendations
+
+Customer Dashboard
+
+Order Tracking Timeline
+
+Newsletter
+
+Analytics Dashboard
+
+Pagination
+
+Infinite Scrolling
+
+Lazy Loading Images
+
+=================================================
+
+CODE QUALITY
+
+Write clean, modular, production-quality code.
+
+Follow best practices.
+
+Use reusable React components.
+
+Separate frontend and backend properly.
+
+Organize the backend using MVC architecture.
+
+Comment important sections.
+
+The project should look like a professional eCommerce website comparable to premium fashion brands and should be scalable for future features.
+
+IMPORTANT:
+- Use React + Node.js + Express + MySQL only.
+- Do not use MongoDB.
+- Do not use Firebase.
+- Ensure all CRUD operations work correctly.
+- Build a fully responsive application.
+- Use MySQL relationships properly (foreign keys).
+- The final result should feel like a real commercial fashion eCommerce website, not a beginner CRUD project.
