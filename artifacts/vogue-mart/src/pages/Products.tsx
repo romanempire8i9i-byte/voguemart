@@ -22,41 +22,54 @@ const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
 export default function Products() {
   const [location] = useLocation();
-  const searchParams = new URLSearchParams(location.split('?')[1] || '');
-  
-  const [filters, setFilters] = useState<ListProductsParams>({
-    search: searchParams.get('search') || undefined,
-    category: searchParams.get('category') ? Number(searchParams.get('category')) : undefined,
-    sort: (searchParams.get('sort') as ListProductsParams['sort']) || 'newest',
-    page: 1,
-    limit: 12,
-    minPrice: 0,
-    maxPrice: 1000,
-  });
 
-  const [priceRange, setPriceRange] = useState([0, 1000]);
+  // Parse URL params on every render so they're always fresh
+  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  const categoryFromUrl = urlParams.get('category') ? Number(urlParams.get('category')) : undefined;
+  const searchFromUrl = urlParams.get('search') || undefined;
+  const onSaleFromUrl = urlParams.get('onSale') === 'true' ? true : undefined;
+
+  // Sidebar-driven overrides (empty = URL wins)
   const [selectedCategories, setSelectedCategories] = useState<number[]>(
-    filters.category ? [filters.category] : []
+    categoryFromUrl ? [categoryFromUrl] : []
   );
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [brandFilter, setBrandFilter] = useState('');
+  const [priceRange, setPriceRange] = useState([0, 1000]);
+  const [sort, setSort] = useState<ListProductsParams['sort']>('newest');
+  const [page, setPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState(searchFromUrl || '');
+
+  // Reset sidebar whenever the nav URL changes (Men → Women → Accessories etc.)
+  useEffect(() => {
+    setSelectedCategories(categoryFromUrl ? [categoryFromUrl] : []);
+    setSelectedColors([]);
+    setSelectedSizes([]);
+    setPriceRange([0, 1000]);
+    setBrandFilter('');
+    setSearchQuery(searchFromUrl || '');
+    setPage(1);
+  }, [location]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Single derived filters object — sidebar values take precedence over URL,
+  // but URL category fills in when the sidebar hasn't overridden it yet.
+  const filters: ListProductsParams = {
+    search: searchQuery || undefined,
+    onSale: onSaleFromUrl,
+    category: selectedCategories.length > 0 ? selectedCategories[0] : categoryFromUrl,
+    color: selectedColors[0] || undefined,
+    size: selectedSizes[0] || undefined,
+    brand: brandFilter || undefined,
+    minPrice: priceRange[0],
+    maxPrice: priceRange[1],
+    sort,
+    page,
+    limit: 12,
+  };
 
   const { data: productsData, isLoading } = useListProducts(filters);
   const { data: categories } = useListCategories();
-
-  useEffect(() => {
-    const updatedFilters: ListProductsParams = {
-      ...filters,
-      category: selectedCategories[0] || undefined,
-      color: selectedColors[0] || undefined,
-      size: selectedSizes[0] || undefined,
-      brand: brandFilter || undefined,
-      minPrice: priceRange[0],
-      maxPrice: priceRange[1],
-    };
-    setFilters(updatedFilters);
-  }, [selectedCategories, selectedColors, selectedSizes, brandFilter, priceRange]);
 
   const toggleCategory = (categoryId: number) => {
     setSelectedCategories((prev) =>
@@ -185,14 +198,14 @@ export default function Products() {
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
               <Input
                 placeholder="Search products..."
-                value={filters.search || ''}
-                onChange={(e) => setFilters({ ...filters, search: e.target.value || undefined, page: 1 })}
+                value={searchQuery}
+                onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
                 className="flex-1"
                 data-testid="input-search-products"
               />
               <Select
-                value={filters.sort || 'newest'}
-                onValueChange={(value) => setFilters({ ...filters, sort: value as ListProductsParams['sort'], page: 1 })}
+                value={sort}
+                onValueChange={(value) => { setSort(value as ListProductsParams['sort']); setPage(1); }}
               >
                 <SelectTrigger className="w-full sm:w-48" data-testid="select-sort">
                   <SelectValue />
