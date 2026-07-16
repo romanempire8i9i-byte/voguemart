@@ -44,6 +44,32 @@ router.post("/auth/login", async (req, res): Promise<void> => {
     res.status(400).json({ error: "Email and password are required" });
     return;
   }
+
+  // Check admins first
+  const [admin] = await db.select().from(adminsTable).where(eq(adminsTable.email, email));
+  if (admin) {
+    const valid = await bcrypt.compare(password, admin.password);
+    if (!valid) {
+      res.status(401).json({ error: "Invalid credentials" });
+      return;
+    }
+    const token = signToken({ id: admin.id, email: admin.email, role: "admin" });
+    res.json({
+      token,
+      role: "admin",
+      user: {
+        id: admin.id,
+        name: admin.username,
+        email: admin.email,
+        phone: null,
+        isActive: true,
+        createdAt: admin.createdAt,
+      },
+    });
+    return;
+  }
+
+  // Fall back to customers
   const [user] = await db.select().from(usersTable).where(eq(usersTable.email, email));
   if (!user) {
     res.status(401).json({ error: "Invalid credentials" });
